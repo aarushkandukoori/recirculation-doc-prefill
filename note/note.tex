@@ -20,7 +20,7 @@
 \sect{Question - documents in prefill}
 When a code base sits in prefill, each function could be cached on its own, or read whole. Recirculation needs serial prefill, which is the cost. We asked what a cheaper blockwise version keeps, whether cached functions can be fixed by recirculating only the new text, and whether function order changes the result.
 
-\sect{Setup - Qwen3-0.6B on this laptop}
+\sect{Setup - Qwen3-0.6B on a laptop}
 We re-implemented basic recirculation from the paper's equations (no learned $\alpha$, $\beta$). Each token is read twice. Pass 1 gives the prediction. In pass 2 the residual stream after layer $d$ becomes $z_d + \alpha f(z_s)$, with $z_s$ rescaled to the norm of $z_d$, and the keys and values from pass 2 go into the cache, so later tokens see recirculated state. This is our reading of Section 2; the exact schedule in the paper may differ. The 28 layers ran in float32 (bfloat16 moved serial vs parallel loss by about 0.03 nats). A sweep of 9 settings on three held-out modules picked $s = 10$, $d = 4$, $\alpha = 0.15$. With $\alpha = 0$ the serial path matched plain prefill to 0.0001 nats.
 
 Data - 8 code bases built from Python 3.14 standard library modules. Each has a held-out function that calls at least two other functions, plus 4 context functions (its callees and other functions of the module; 445 context tokens and 154 held-out tokens on average). Quality - next-token loss on the held-out function. Every schedule ran with 4 orders of the context functions.
@@ -56,7 +56,7 @@ Held-out function with no context & +0.576 & 0 of 8 & 1 \\
 \end{itemize}
 
 \sect{Limits and next step}
-One 0.6B model, 8 code bases, settings tuned for the serial method on 300-token texts, and loss as the only quality measure. The paper's Gemma3 results use other layer pairs, and we did not try its adaptive variant. Next - rerun on a Gemma3 model with the paper's settings, add a small question set about the code base, and vary block size between one token and one function. If the blockwise gain holds, this could become a short workshop paper.
+One 0.6B model, 8 code bases, settings tuned for the serial method on 300-token texts, and loss as the only quality measure. The paper tuned its layer pairs and $\alpha$ on Gemma3, and we did not try its adaptive variant. Next - rerun on a Gemma3 model with the paper's settings, add a small question set about the code base, and vary block size between one token and one function. If the blockwise gain holds, this could become a short workshop paper.
 
 \vspace{2pt}
 {\footnotesize Made by Aarush Kandukoori. Recirculation is the method of Mozer et al.; the code here is an independent re-implementation.}

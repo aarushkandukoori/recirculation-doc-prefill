@@ -1,0 +1,63 @@
+\documentclass[letterpaper,10pt]{article}\usepackage{enumitem}\setlist{nosep,leftmargin=12pt}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=0.6in,right=0.6in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\sect}[1]{\vspace{2pt}{\large\textbf{#1}}\par\vspace{-1pt}}
+\begin{document}
+\begin{center}
+{\Large \textbf{Recirculation with a Code Base in Prefill - a Small Pilot}}\\[2pt]
+{\small Based on Mozer, Siddiqui, Sawyer, Sanyal and Liu, ``Recirculation'' (arXiv:2608.17981) \quad $|$ \quad Aarush Kandukoori, Carnegie Mellon University}\\[1pt]
+{\small Code and raw results - \url{https://github.com/aarushkandukoori/recirculation-doc-prefill}}
+\end{center}
+
+\sect{Question - documents in prefill}
+When a code base sits in prefill, each function could be cached on its own, or read whole. Recirculation needs serial prefill, which is the cost. We asked what a cheaper blockwise version keeps, whether cached functions can be fixed by recirculating only the new text, and whether function order changes the result.
+
+\sect{Setup - Qwen3-0.6B on this laptop}
+We re-implemented basic recirculation from the paper's equations (no learned $\alpha$, $\beta$). Each token is read twice. Pass 1 gives the prediction. In pass 2 the residual stream after layer $d$ becomes $z_d + \alpha f(z_s)$, with $z_s$ rescaled to the norm of $z_d$, and the keys and values from pass 2 go into the cache, so later tokens see recirculated state. This is our reading of Section 2; the exact schedule in the paper may differ. The 28 layers ran in float32 (bfloat16 moved serial vs parallel loss by about 0.03 nats). A sweep of 9 settings on three held-out modules picked $s = 10$, $d = 4$, $\alpha = 0.15$. With $\alpha = 0$ the serial path matched plain prefill to 0.0001 nats.
+
+Data - 8 code bases built from Python 3.14 standard library modules. Each has a held-out function that calls at least two other functions, plus 4 context functions (its callees and other functions of the module; 445 context tokens and 154 held-out tokens on average). Quality - next-token loss on the held-out function. Every schedule ran with 4 orders of the context functions.
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{pilot.png}
+\end{center}
+\vspace{-6pt}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Schedule (context, then held-out function) & Loss minus plain & Code bases better & Sequential calls \\
+\midrule
+Plain prefill (loss 1.64 nats per token) & 0 & - & 2 \\
+Each function cached on its own & +0.108 & 0 of 8 & 1 \\
+Cached functions, then serial recirculation of the held-out function & +0.117 & 0 of 8 & 308 \\
+Serial recirculation of everything (the paper's method) & +0.002 & 3 of 8 & 1198 \\
+One recirculation block per function, held-out function serial & +0.002 & 3 of 8 & 316 \\
+One recirculation block per function, held-out function as one block & $-$0.007 & 8 of 8 & 10 \\
+Held-out function with no context & +0.576 & 0 of 8 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{What we saw - a pilot, small effects}
+\vspace{-2pt}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Functions need to see each other. Caching each one alone cost 0.108 nats per token on the held-out function, and recirculating the new function serially did not win any of it back.
+\item The cheap blockwise schedule gave the only consistent gain - 0.007 nats per token, on all 8 code bases and 26 of 32 code base and order pairs, at 10 sequential calls against 1198 for full serial. The gain is small, about 0.4\% of the loss.
+\item The gain appeared when the held-out function read a recirculated context normally. Recirculating the held-out function token by token on top of that removed it. Full serial recirculation gave no gain here (+0.002).
+\item Order mattered about as much with or without recirculation - the held-out loss moved by 0.057 nats over 4 orders with plain prefill and 0.055 with the blockwise schedule.
+\end{itemize}
+
+\sect{Limits and next step}
+One 0.6B model, 8 code bases, settings tuned for the serial method on 300-token texts, and loss as the only quality measure. The paper's Gemma3 results use other layer pairs, and we did not try its adaptive variant. Next - rerun on a Gemma3 model with the paper's settings, add a small question set about the code base, and vary block size between one token and one function. If the blockwise gain holds, this could become a short workshop paper.
+
+\vspace{2pt}
+{\footnotesize Made by Aarush Kandukoori. Recirculation is the method of Mozer et al.; the code here is an independent re-implementation.}
+\end{document}

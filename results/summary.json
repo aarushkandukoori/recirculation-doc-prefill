@@ -1,0 +1,177 @@
+{
+ "config": {
+  "src": 10,
+  "dst": 4,
+  "alpha": 0.15,
+  "mean_loss_change": -0.010893464088439941
+ },
+ "n_bases": 8,
+ "modules": [
+  "annotationlib",
+  "dis",
+  "pkgutil",
+  "pydoc",
+  "tempfile",
+  "traceback",
+  "turtle",
+  "typing"
+ ],
+ "arms": {
+  "plain": {
+   "loss_change_vs_plain_mean": 0.0,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.0,
+    "dis": 0.0,
+    "pkgutil": 0.0,
+    "pydoc": 0.0,
+    "tempfile": 0.0,
+    "traceback": 0.0,
+    "turtle": 0.0,
+    "typing": 0.0
+   },
+   "bases_better_than_plain": 0,
+   "order_spread_mean": 0.05658628046512604,
+   "query_serial_steps_mean": 2,
+   "query_token_layers_mean": 16772,
+   "query_seconds_mean": 0.3654284328222275,
+   "one_time_cache_seconds_mean": 0.0
+  },
+  "cached": {
+   "loss_change_vs_plain_mean": 0.1076366938650608,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.20975086092948914,
+    "dis": 0.10705608129501343,
+    "pkgutil": 0.04602938890457153,
+    "pydoc": 0.08128580451011658,
+    "tempfile": 0.17643719911575317,
+    "traceback": 0.10678815841674805,
+    "turtle": 0.004391670227050781,
+    "typing": 0.12935438752174377
+   },
+   "bases_better_than_plain": 0,
+   "order_spread_mean": 0.021155565977096558,
+   "query_serial_steps_mean": 1,
+   "query_token_layers_mean": 4315.5,
+   "query_seconds_mean": 0.12414611876010895,
+   "one_time_cache_seconds_mean": 0.274029865860939
+  },
+  "serial": {
+   "loss_change_vs_plain_mean": 0.0015400424599647522,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.028066635131835938,
+    "dis": -0.002881646156311035,
+    "pkgutil": -0.017210960388183594,
+    "pydoc": 0.004731625318527222,
+    "tempfile": 0.0014590024948120117,
+    "traceback": -0.007929563522338867,
+    "turtle": 0.0018369555473327637,
+    "typing": 0.004248291254043579
+   },
+   "bases_better_than_plain": 3,
+   "order_spread_mean": 0.054471567273139954,
+   "query_serial_steps_mean": 1198,
+   "query_token_layers_mean": 31148,
+   "query_seconds_mean": 27.870820812880993,
+   "one_time_cache_seconds_mean": 0.0
+  },
+  "cached+rT": {
+   "loss_change_vs_plain_mean": 0.11738402768969536,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.2290264070034027,
+    "dis": 0.1120341420173645,
+    "pkgutil": 0.05897274613380432,
+    "pydoc": 0.08211645483970642,
+    "tempfile": 0.18055304884910583,
+    "traceback": 0.11998209357261658,
+    "turtle": 0.008061468601226807,
+    "typing": 0.1483258605003357
+   },
+   "bases_better_than_plain": 0,
+   "order_spread_mean": 0.020166322588920593,
+   "query_serial_steps_mean": 308.25,
+   "query_token_layers_mean": 8014.5,
+   "query_seconds_mean": 7.67179736495018,
+   "one_time_cache_seconds_mean": 0.26651041954755783
+  },
+  "block+rT": {
+   "loss_change_vs_plain_mean": 0.0017492324113845825,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.028056681156158447,
+    "dis": -0.004045337438583374,
+    "pkgutil": -0.017055213451385498,
+    "pydoc": 0.006191849708557129,
+    "tempfile": 0.0008255243301391602,
+    "traceback": -0.007740706205368042,
+    "turtle": 0.0011936426162719727,
+    "typing": 0.006567418575286865
+   },
+   "bases_better_than_plain": 3,
+   "order_spread_mean": 0.053711920976638794,
+   "query_serial_steps_mean": 316.25,
+   "query_token_layers_mean": 31148,
+   "query_seconds_mean": 8.197051793336868,
+   "one_time_cache_seconds_mean": 0.0
+  },
+  "block-all": {
+   "loss_change_vs_plain_mean": -0.007244095206260681,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": -0.007216423749923706,
+    "dis": -0.0008202195167541504,
+    "pkgutil": -0.017927318811416626,
+    "pydoc": -0.0060911476612091064,
+    "tempfile": -0.006773859262466431,
+    "traceback": -0.0071569085121154785,
+    "turtle": -0.0029482245445251465,
+    "typing": -0.009018659591674805
+   },
+   "bases_better_than_plain": 8,
+   "order_spread_mean": 0.05495363473892212,
+   "query_serial_steps_mean": 10,
+   "query_token_layers_mean": 31148,
+   "query_seconds_mean": 0.7121916711330414,
+   "one_time_cache_seconds_mean": 0.0
+  },
+  "filerec+rT": {
+   "loss_change_vs_plain_mean": 0.11508766189217567,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.22561678290367126,
+    "dis": 0.12243035435676575,
+    "pkgutil": 0.06714847683906555,
+    "pydoc": 0.07763105630874634,
+    "tempfile": 0.17107552289962769,
+    "traceback": 0.0986020565032959,
+    "turtle": 0.0011963248252868652,
+    "typing": 0.15700072050094604
+   },
+   "bases_better_than_plain": 0,
+   "order_spread_mean": 0.02146211266517639,
+   "query_serial_steps_mean": 308.25,
+   "query_token_layers_mean": 8014.5,
+   "query_seconds_mean": 7.6658413633704185,
+   "one_time_cache_seconds_mean": 19.892756193876266
+  },
+  "no-context": {
+   "loss_change_vs_plain_mean": 0.5759212225675583,
+   "loss_change_vs_plain_per_base": {
+    "annotationlib": 0.639299064874649,
+    "dis": 0.7924922704696655,
+    "pkgutil": 0.3840022385120392,
+    "pydoc": 0.8320521116256714,
+    "tempfile": 0.724258691072464,
+    "traceback": 0.9185174107551575,
+    "turtle": 0.2158995270729065,
+    "typing": 0.10084846615791321
+   },
+   "bases_better_than_plain": 0,
+   "order_spread_mean": null,
+   "query_serial_steps_mean": 1,
+   "query_token_layers_mean": 4315.5,
+   "query_seconds_mean": 0.11381638050079346,
+   "one_time_cache_seconds_mean": 0.0
+  }
+ },
+ "check_serial_alpha0_minus_plain_max_abs": 0.00011718273162841797,
+ "plain_target_loss_mean": 1.6388189941644669,
+ "ctx_tokens_mean": 444.875,
+ "target_tokens_mean": 154.125
+}
